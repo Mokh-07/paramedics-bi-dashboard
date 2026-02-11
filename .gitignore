@@ -1,0 +1,55 @@
+# Données confidentielles
+data/
+*.csv
+*.xlsx
+*.xls
+
+# Secrets et clés API
+.env
+.streamlit/secrets.toml
+secrets.toml
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Cache
+.cache/
+*.cache
+
+# Backup
+backup/
+_archive/
+*.bak
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Streamlit
+.streamlit/config.toml

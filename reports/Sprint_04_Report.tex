@@ -1,0 +1,316 @@
+\section{Sprint 04 : Application BI Interactive et Interface Utilisateur}
+
+\subsection{Objectifs}
+Ce sprint finalise le projet avec une application web interactive permettant :
+\begin{itemize}
+    \item Visualisation des KPIs en temps réel via un dashboard professionnel
+    \item Évaluation de la santé financière avec un score global
+    \item Simulation d'impact des actions (What-If Analysis)
+    \item Interrogation conversationnelle des données via Chat IA
+    \item Export des rapports pour partage avec la direction
+\end{itemize}
+
+\subsection{Architecture Technique}
+
+\subsubsection{Stack Technologique}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Composant} & \textbf{Technologie} & \textbf{Rôle} \\
+\hline
+Frontend & Streamlit & Interface web interactive \\
+Visualisation & Plotly & Graphiques professionnels \\
+LLM & Llama 3.3 70B (GROQ API) & Analyse conversationnelle \\
+Données & Pandas + CSV & Traitement des KPIs \\
+Style & CSS personnalisé & Design professionnel \\
+\hline
+\end{tabular}
+\caption{Stack technologique Sprint 04}
+\end{table}
+
+\subsubsection{Architecture Applicative}
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=12cm]{images/architecture_sprint04.png}
+}
+\caption{Architecture de l'application Paramedics BI}
+\end{figure}
+
+L'application suit une architecture modulaire :
+\begin{enumerate}
+    \item \textbf{Couche Données} : Lecture des CSV générés au Sprint 02
+    \item \textbf{Couche Métier} : Calcul du score de santé, simulations
+    \item \textbf{Couche IA} : API GROQ avec garde-fou (Guard LLM)
+    \item \textbf{Couche Présentation} : Interface Streamlit responsive
+\end{enumerate}
+
+\subsection{Module 1 : Dashboard}
+
+Le dashboard présente une vue d'ensemble des indicateurs clés avec comparaison aux benchmarks sectoriels.
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_dashboard_kpis.png}
+}
+\caption{Dashboard - KPIs avec indicateurs de performance}
+\end{figure}
+
+\subsubsection{KPIs Affichés}
+\begin{itemize}
+    \item \textbf{DSO} : 202 jours (critique - benchmark 45j)
+    \item \textbf{Taux de recouvrement} : 64.1\% (critique - benchmark >90\%)
+    \item \textbf{Créances >90 jours} : 70.1\% (critique - benchmark <10\%)
+    \item \textbf{Concentration Top 10} : 39.8\% (conforme - benchmark <50\%)
+    \item \textbf{Exposition devises} : 1.6\% (conforme - benchmark <10\%)
+\end{itemize}
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_dashboard_charts.png}
+}
+\caption{Dashboard - Graphiques Balance Âgée et Top Clients}
+\end{figure}
+
+\subsection{Module 2 : Score de Santé Globale}
+
+Un algorithme pondéré évalue la santé financière sur 100 points.
+
+\subsubsection{Méthode de Calcul}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{KPI} & \textbf{Poids} & \textbf{Valeur Actuelle} & \textbf{Score} \\
+\hline
+DSO & 25 pts & 202 jours & 5/25 \\
+Recouvrement & 25 pts & 64.1\% & 16/25 \\
+Créances >90j & 25 pts & 70.1\% & 2/25 \\
+Concentration & 15 pts & 39.8\% & 15/15 \\
+Exposition devises & 10 pts & 1.6\% & 10/10 \\
+\hline
+\textbf{TOTAL} & \textbf{100 pts} & & \textbf{48/100} \\
+\hline
+\end{tabular}
+\caption{Calcul du score de santé financière}
+\end{table}
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_score_sante.png}
+}
+\caption{Score de Santé - Jauge et détail par indicateur}
+\end{figure}
+
+\subsubsection{Radar de Performance}
+Un graphique radar visualise les forces et faiblesses :
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=10cm]{images/sprint04_radar.png}
+}
+\caption{Radar Performance - Visualisation des 5 KPIs}
+\end{figure}
+
+\subsection{Module 3 : Simulation What-If}
+
+Ce module permet de simuler l'impact de différentes actions sur les KPIs.
+
+\subsubsection{Scénario : Récupération des créances >90 jours}
+L'utilisateur ajuste un curseur pour simuler le pourcentage de créances récupérées.
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_simulation_results.png}
+}
+\caption{Simulation - Résultats avec 50\% de récupération}
+\end{figure}
+
+\subsubsection{Exemple de Simulation}
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Métrique} & \textbf{Avant} & \textbf{Après (50\%)} & \textbf{Variation} \\
+\hline
+Cash récupéré & - & 625,206 LYD & +625K \\
+DSO & 202 jours & 151 jours & -51 jours \\
+Score santé & 48/100 & 62/100 & +14 pts \\
+\hline
+\end{tabular}
+\caption{Impact d'une récupération de 50\% des créances >90j}
+\end{table}
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_simulation_charts.png}
+}
+\caption{Simulation - Comparaison Avant/Après et Projection DSO}
+\end{figure}
+
+\subsection{Module 4 : Chat IA}
+
+\subsubsection{Principe}
+L'assistant IA permet d'interroger les données en langage naturel. Un système de \textbf{Guard LLM} limite les questions au périmètre BI de Paramedics.
+
+\subsubsection{Context Injection}
+L'approche utilisée est le \textbf{Context Injection} : tous les KPIs sont injectés dans le prompt système du LLM, qui génère ensuite des réponses contextualisées.
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=10cm]{images/sprint04_context_injection.png}
+}
+\caption{Architecture Context Injection vs RAG classique}
+\end{figure}
+
+\textbf{Avantage} : Cette approche est plus fiable qu'un RAG classique pour un volume de données limité (~10 KPIs, ~50 clients).
+
+\subsubsection{Guard LLM}
+Un filtre local vérifie que les questions concernent bien le périmètre BI :
+
+\begin{lstlisting}[language=Python, caption=Implémentation du Guard LLM]
+def is_bi_question(q: str) -> bool:
+    allowed = ["dso", "recouvrement", "creance", "client", 
+               "ca", "risque", "benchmark", "kpi"]
+    blocked = ["football", "meteo", "politique"]
+    
+    if any(b in q.lower() for b in blocked):
+        return False
+    return any(a in q.lower() for a in allowed)
+\end{lstlisting}
+
+\subsubsection{Exemples d'Interactions}
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_chat_exemple.png}
+}
+\caption{Chat IA - Exemple d'interaction sur le DSO}
+\end{figure}
+
+\textbf{Question :} "Analyse le DSO et donne des recommandations"
+
+\begin{quote}
+\textit{Réponse IA :} Le DSO de Paramedics est de 202 jours, soit 4.5x le benchmark sectoriel de 45 jours. Cela signifie un délai moyen de paiement de près de 7 mois.
+
+\textbf{Recommandations :}
+\begin{enumerate}
+    \item Identifier les 10 plus gros débiteurs >90 jours
+    \item Mettre en place des relances automatiques à J+30, J+60, J+90
+    \item Proposer des escomptes pour paiement anticipé (2\% si paiement <15j)
+    \item Revoir les conditions de crédit pour les nouveaux clients
+\end{enumerate}
+\end{quote}
+
+\textbf{Question hors-sujet :} "Quel est le score du match Barcelone ?"
+
+\begin{quote}
+\textit{Réponse IA :} Je suis l'assistant BI Paramedics. Je réponds uniquement sur vos KPIs et votre contexte (DSO, recouvrement, créances, top clients, risques).
+\end{quote}
+
+\subsection{Module 5 : Export Rapport}
+
+L'utilisateur peut télécharger un rapport synthétique au format texte.
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_export.png}
+}
+\caption{Export - Aperçu et téléchargement du rapport}
+\end{figure}
+
+\subsection{Sécurité et Bonnes Pratiques}
+
+\subsubsection{Gestion des Clés API}
+La clé API GROQ est stockée de manière sécurisée :
+\begin{lstlisting}[language=Python, caption=Gestion sécurisée de la clé API]
+# Priorité : secrets.toml > variable d'environnement
+GROQ_API_KEY = st.secrets.get("GROQ_API_KEY", 
+                              os.getenv("GROQ_API_KEY", ""))
+\end{lstlisting}
+
+\subsubsection{Vérification de l'Environnement}
+L'application vérifie que Python 3.10 est utilisé :
+\begin{lstlisting}[language=Python, caption=Vérification de la version Python]
+if not (sys.version_info.major == 3 and 
+        sys.version_info.minor == 10):
+    st.error("Ce projet requiert Python 3.10")
+    st.stop()
+\end{lstlisting}
+
+\subsection{Fichiers du Sprint 04}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Fichier} & \textbf{Description} \\
+\hline
+app\_paramedics.py & Application Streamlit principale \\
+.streamlit/secrets.toml & Configuration sécurisée (clé API) \\
+requirements.txt & Dépendances Python \\
+\hline
+\end{tabular}
+\caption{Fichiers du Sprint 04}
+\end{table}
+
+\subsection{Bilan Sprint 04}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Composant} & \textbf{Résultat} \\
+\hline
+Framework & Streamlit + Plotly \\
+Pages & 5 (Dashboard, Score, Simulation, Chat, Export) \\
+LLM & Llama 3.3 70B via GROQ API \\
+Sécurité & Guard LLM + secrets.toml \\
+Design & CSS professionnel responsive \\
+Temps réponse IA & ~2 secondes \\
+\hline
+\end{tabular}
+\caption{Bilan Sprint 04}
+\end{table}
+
+\subsection{Démonstration}
+
+\begin{figure}[H]
+\center
+\setlength{\fboxsep}{5pt}
+\setlength{\fboxrule}{0.5pt}
+\fbox{
+\includegraphics[width=\linewidth]{images/sprint04_demo_complete.png}
+}
+\caption{Vue d'ensemble de l'application Paramedics BI}
+\end{figure}
